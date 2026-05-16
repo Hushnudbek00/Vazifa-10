@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>React Router Homework — Design Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --primary-light: #818cf8;
+    --accent: #ec4899;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --success: #10b981;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* === PAGE SECTION === */
+  .page-section {
+    max-width: 1200px;
+    margin: 0 auto 80px;
+    padding: 0 24px;
+  }
+
+  .page-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 40px 0 16px;
+    letter-spacing: 0.3px;
+  }
+
+  .page-title-info {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .page-title-info code {
+    background: #eef2ff;
+    color: var(--primary-dark);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+
+  /* === MOCKUP FRAME === */
+  .mockup {
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+  }
+
+  .mockup-browser-bar {
+    background: #f1f5f9;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .browser-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+  }
+  .browser-dot.red { background: #ef4444; }
+  .browser-dot.yellow { background: #eab308; }
+  .browser-dot.green { background: #22c55e; }
+
+  .browser-url {
+    flex: 1;
+    background: white;
+    margin-left: 12px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  /* === NAVBAR (shared) === */
+  .navbar {
+    background: white;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .navbar-logo {
+    font-size: 22px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .navbar-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .navbar-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .navbar-links a.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+
+  /* === BUTTONS === */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+  }
+
+  .btn-ghost {
+    background: #f1f5f9;
+    color: var(--text);
+  }
+
+  /* ============================
+     HOME PAGE
+  ============================ */
+  .home-hero {
+    background: linear-gradient(135deg, #eef2ff 0%, #fdf2f8 100%);
+    padding: 80px 40px;
+    text-align: center;
+  }
+
+  .home-hero h1 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.15;
+  }
+
+  .home-hero p {
+    font-size: 18px;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 32px;
+  }
+
+  .home-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 60px 40px;
+  }
+
+  .home-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 32px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .home-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .home-card-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .home-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .home-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+
+  .home-card-link {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  /* ============================
+     ABOUT PAGE
+  ============================ */
+  .about-hero {
+    padding: 80px 40px 40px;
+    text-align: center;
+  }
+
+  .about-hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+
+  .about-hero p {
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto 24px;
+    font-size: 17px;
+  }
+
+  .about-team-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 40px 0 32px;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 0 40px 60px;
+  }
+
+  .team-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .team-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 36px;
+    font-weight: 700;
+  }
+
+  .team-card h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .team-card .role {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .team-card .bio {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  /* ============================
+     PRODUCTS PAGE
+  ============================ */
+  .products-header {
+    padding: 60px 40px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .products-header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .products-header p {
+    color: var(--text-muted);
+  }
+
+  .products-search {
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    width: 260px;
+    font-family: inherit;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 40px;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .product-image {
+    height: 200px;
+    background: linear-gradient(135deg, #ddd6fe, #fce7f3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+  }
+
+  .product-info {
+    padding: 20px;
+  }
+
+  .product-info h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .product-info .category {
+    color: var(--text-muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  .product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  .product-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .product-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* ============================
+     PRODUCT DETAIL PAGE
+  ============================ */
+  .detail-back {
+    padding: 24px 40px 0;
+  }
+
+  .detail-back a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .detail-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    padding: 40px;
+  }
+
+  .detail-image {
+    height: 420px;
+    background: linear-gradient(135deg, #ddd6fe, #fce7f3);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 120px;
+  }
+
+  .detail-info .category {
+    color: var(--primary);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .detail-info h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+
+  .detail-info .price {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 20px;
+  }
+
+  .detail-info .description {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    line-height: 1.7;
+  }
+
+  .detail-specs {
+    background: #f8fafc;
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .detail-specs h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .detail-specs ul {
+    list-style: none;
+  }
+
+  .detail-specs li {
+    padding: 6px 0;
+    color: var(--text-muted);
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .detail-specs li:last-child { border-bottom: none; }
+
+  .detail-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  /* ============================
+     CONTACT PAGE
+  ============================ */
+  .contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 48px;
+    padding: 60px 40px;
+  }
+
+  .contact-info h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+
+  .contact-info p {
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+
+  .contact-detail {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+
+  .contact-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: #eef2ff;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .contact-detail h5 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .contact-detail p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .contact-form {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: inherit;
+    background: #f8fafc;
+    transition: border 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+  }
+
+  .form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .form-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  }
+
+  /* ============================
+     404 PAGE
+  ============================ */
+  .notfound {
+    padding: 100px 40px;
+    text-align: center;
+  }
+
+  .notfound-code {
+    font-size: 140px;
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .notfound h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .notfound p {
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+
+  /* === HEADER === */
+  .doc-header {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+    padding: 60px 24px;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .doc-header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #818cf8, #f9a8d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .doc-header p {
+    color: #94a3b8;
+    font-size: 16px;
+  }
+
+  @media (max-width: 768px) {
+    .home-cards, .team-grid, .products-grid { grid-template-columns: 1fr; }
+    .detail-container, .contact-container { grid-template-columns: 1fr; }
+    .navbar-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="doc-header">
+  <h1>🎨 Design Mockup</h1>
+  <p>React Router DOM uy vazifasi uchun namunaviy dizayn</p>
+</header>
+
+<!-- ====================== HOME PAGE ====================== -->
+<section class="page-section">
+  <div class="page-label">📄 1-sahifa</div>
+  <h2 style="font-size: 24px; margin-bottom: 6px;">Home — Bosh sahifa</h2>
+  <p class="page-title-info">Route: <code>/</code></p>
+
+  <div class="mockup">
+    <div class="mockup-browser-bar">
+      <div class="browser-dot red"></div>
+      <div class="browser-dot yellow"></div>
+      <div class="browser-dot green"></div>
+      <div class="browser-url">localhost:5173/</div>
+    </div>
+
+    <nav class="navbar">
+      <div class="navbar-logo">⚡ MyShop</div>
+      <ul class="navbar-links">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="home-hero">
+      <h1>Zamonaviy savdo platformasiga<br/>xush kelibsiz</h1>
+      <p>Eng yaxshi mahsulotlarni eng yaxshi narxlarda toping. React Router DOM bilan qurilgan tezkor va qulay tajriba.</p>
+      <a href="#" class="btn btn-primary">Mahsulotlarni ko'rish →</a>
+    </div>
+
+    <div class="home-cards">
+      <div class="home-card">
+        <div class="home-card-icon">🛍</div>
+        <h3>Mahsulotlar</h3>
+        <p>Bizning keng assortimentimizdan o'zingizga mosini toping.</p>
+        <a href="#" class="home-card-link">Ko'rish →</a>
+      </div>
+      <div class="home-card">
+        <div class="home-card-icon" style="background: linear-gradient(135deg, var(--accent), #f472b6);">👥</div>
+        <h3>Biz haqimizda</h3>
+        <p>Jamoamiz va kompaniyamiz tarixi haqida bilib oling.</p>
+        <a href="#" class="home-card-link">Batafsil →</a>
+      </div>
+      <div class="home-card">
+        <div class="home-card-icon" style="background: linear-gradient(135deg, #10b981, #34d399);">✉️</div>
+        <h3>Aloqa</h3>
+        <p>Savollaringiz bormi? Biz bilan bog'laning, javob beramiz.</p>
+        <a href="#" class="home-card-link">Yozish →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ABOUT PAGE ====================== -->
+<section class="page-section">
+  <div class="page-label">📄 2-sahifa</div>
+  <h2 style="font-size: 24px; margin-bottom: 6px;">About — Biz haqimizda</h2>
+  <p class="page-title-info">Route: <code>/about</code></p>
+
+  <div class="mockup">
+    <div class="mockup-browser-bar">
+      <div class="browser-dot red"></div>
+      <div class="browser-dot yellow"></div>
+      <div class="browser-dot green"></div>
+      <div class="browser-url">localhost:5173/about</div>
+    </div>
+
+    <nav class="navbar">
+      <div class="navbar-logo">⚡ MyShop</div>
+      <ul class="navbar-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#" class="active">About</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="about-hero">
+      <h1>Bizning hikoyamiz</h1>
+      <p>Biz 2024 yildan beri mijozlarimizga eng sifatli mahsulotlarni eng qulay narxlarda taqdim etib kelmoqdamiz. Maqsadimiz — har bir mijoz uchun ideal xarid tajribasini yaratish.</p>
+      <a href="#" class="btn btn-primary">Biz bilan bog'lanish</a>
+    </div>
+
+    <h3 class="about-team-title">Bizning jamoa</h3>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">AK</div>
+        <h4>Aliyev Komron</h4>
+        <div class="role">Asoschisi & CEO</div>
+        <p class="bio">10 yillik tajribaga ega tadbirkor. Mahsulot strategiyasi va biznes rivojiga mas'ul.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #10b981, #34d399);">SR</div>
+        <h4>Saidova Ra'no</h4>
+        <div class="role">Bosh dizayner</div>
+        <p class="bio">UI/UX bo'yicha mutaxassis. Bizning mahsulotlarning ko'rinishi uchun javobgar.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">JT</div>
+        <h4>Jo'rayev Temur</h4>
+        <div class="role">Texnik direktor</div>
+        <p class="bio">Full-stack dasturchi. Platformaning texnik tomonlariga rahbarlik qiladi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== PRODUCTS PAGE ====================== -->
+<section class="page-section">
+  <div class="page-label">📄 3-sahifa</div>
+  <h2 style="font-size: 24px; margin-bottom: 6px;">Products — Mahsulotlar</h2>
+  <p class="page-title-info">Route: <code>/products</code></p>
+
+  <div class="mockup">
+    <div class="mockup-browser-bar">
+      <div class="browser-dot red"></div>
+      <div class="browser-dot yellow"></div>
+      <div class="browser-dot green"></div>
+      <div class="browser-url">localhost:5173/products</div>
+    </div>
+
+    <nav class="navbar">
+      <div class="navbar-logo">⚡ MyShop</div>
+      <ul class="navbar-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#" class="active">Products</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="products-header">
+      <div>
+        <h1>Mahsulotlar</h1>
+        <p>Jami 6 ta mahsulot mavjud</p>
+      </div>
+      <input type="text" class="products-search" placeholder="🔍 Mahsulot qidirish..." />
+    </div>
+
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-image">🎧</div>
+        <div class="product-info">
+          <div class="category">Elektronika</div>
+          <h4>Sony WH-1000XM5 Quloqchin</h4>
+          <div class="product-footer">
+            <div class="product-price">$349</div>
+            <button class="product-btn">Batafsil →</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image" style="background: linear-gradient(135deg, #fed7aa, #fdba74);">⌚</div>
+        <div class="product-info">
+          <div class="category">Aksessuar</div>
+          <h4>Apple Watch Series 9</h4>
+          <div class="product-footer">
+            <div class="product-price">$429</div>
+            <button class="product-btn">Batafsil →</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image" style="background: linear-gradient(135deg, #bbf7d0, #86efac);">📱</div>
+        <div class="product-info">
+          <div class="category">Smartfon</div>
+          <h4>iPhone 15 Pro Max</h4>
+          <div class="product-footer">
+            <div class="product-price">$1199</div>
+            <button class="product-btn">Batafsil →</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image" style="background: linear-gradient(135deg, #fce7f3, #fbcfe8);">💻</div>
+        <div class="product-info">
+          <div class="category">Kompyuter</div>
+          <h4>MacBook Pro M3</h4>
+          <div class="product-footer">
+            <div class="product-price">$1999</div>
+            <button class="product-btn">Batafsil →</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image" style="background: linear-gradient(135deg, #bae6fd, #7dd3fc);">📷</div>
+        <div class="product-info">
+          <div class="category">Kamera</div>
+          <h4>Canon EOS R6 Mark II</h4>
+          <div class="product-footer">
+            <div class="product-price">$2499</div>
+            <button class="product-btn">Batafsil →</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image" style="background: linear-gradient(135deg, #e9d5ff, #d8b4fe);">🎮</div>
+        <div class="product-info">
+          <div class="category">O'yin</div>
+          <h4>PlayStation 5 Pro</h4>
+          <div class="product-footer">
+            <div class="product-price">$699</div>
+            <button class="product-btn">Batafsil →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== PRODUCT DETAIL PAGE ====================== -->
+<section class="page-section">
+  <div class="page-label">📄 4-sahifa</div>
+  <h2 style="font-size: 24px; margin-bottom: 6px;">Product Detail — Mahsulot tafsiloti</h2>
+  <p class="page-title-info">Route: <code>/products/:id</code> (dinamik)</p>
+
+  <div class="mockup">
+    <div class="mockup-browser-bar">
+      <div class="browser-dot red"></div>
+      <div class="browser-dot yellow"></div>
+      <div class="browser-dot green"></div>
+      <div class="browser-url">localhost:5173/products/1</div>
+    </div>
+
+    <nav class="navbar">
+      <div class="navbar-logo">⚡ MyShop</div>
+      <ul class="navbar-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#" class="active">Products</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="detail-back">
+      <a href="#">← Mahsulotlarga qaytish</a>
+    </div>
+
+    <div class="detail-container">
+      <div class="detail-image">🎧</div>
+
+      <div class="detail-info">
+        <div class="category">Elektronika</div>
+        <h1>Sony WH-1000XM5 Quloqchin</h1>
+        <div class="price">$349</div>
+        <p class="description">
+          Sony brendining eng yangi flagman quloqchin modeli. Industriya yetakchisi sifatidagi shovqindan himoyalovchi texnologiya, 30 soatlik batareya ishlash muddati va kristall toza ovoz sifati.
+        </p>
+
+        <div class="detail-specs">
+          <h4>Texnik xususiyatlar</h4>
+          <ul>
+            <li><span>Brend</span><strong>Sony</strong></li>
+            <li><span>Batareya</span><strong>30 soat</strong></li>
+            <li><span>Ulanish</span><strong>Bluetooth 5.2</strong></li>
+            <li><span>Og'irligi</span><strong>250 g</strong></li>
+          </ul>
+        </div>
+
+        <div class="detail-actions">
+          <button class="btn btn-primary">🛒 Savatga qo'shish</button>
+          <button class="btn btn-outline">← Orqaga</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== CONTACT PAGE ====================== -->
+<section class="page-section">
+  <div class="page-label">📄 5-sahifa</div>
+  <h2 style="font-size: 24px; margin-bottom: 6px;">Contact — Aloqa</h2>
+  <p class="page-title-info">Route: <code>/contact</code></p>
+
+  <div class="mockup">
+    <div class="mockup-browser-bar">
+      <div class="browser-dot red"></div>
+      <div class="browser-dot yellow"></div>
+      <div class="browser-dot green"></div>
+      <div class="browser-url">localhost:5173/contact</div>
+    </div>
+
+    <nav class="navbar">
+      <div class="navbar-logo">⚡ MyShop</div>
+      <ul class="navbar-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#" class="active">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="contact-container">
+      <div class="contact-info">
+        <h1>Biz bilan bog'laning</h1>
+        <p>Savollaringiz, takliflaringiz yoki shikoyatlaringizni biz bilan bo'lishing. Tez orada javob beramiz.</p>
+
+        <div class="contact-detail">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h5>Manzil</h5>
+            <p>Toshkent shahri, Chilonzor tumani</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h5>Telefon</h5>
+            <p>+998 90 123 45 67</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <h5>Email</h5>
+            <p>info@myshop.uz</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form">
+        <div class="form-group">
+          <label>Ismingiz</label>
+          <input type="text" placeholder="Aliyev Komron" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="example@mail.com" />
+        </div>
+        <div class="form-group">
+          <label>Xabar</label>
+          <textarea placeholder="Xabaringizni yozing..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Xabarni yuborish →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 404 PAGE ====================== -->
+<section class="page-section">
+  <div class="page-label">📄 Bonus</div>
+  <h2 style="font-size: 24px; margin-bottom: 6px;">404 — Sahifa topilmadi</h2>
+  <p class="page-title-info">Route: <code>*</code> (catch-all)</p>
+
+  <div class="mockup">
+    <div class="mockup-browser-bar">
+      <div class="browser-dot red"></div>
+      <div class="browser-dot yellow"></div>
+      <div class="browser-dot green"></div>
+      <div class="browser-url">localhost:5173/random-page</div>
+    </div>
+
+    <nav class="navbar">
+      <div class="navbar-logo">⚡ MyShop</div>
+      <ul class="navbar-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="notfound">
+      <div class="notfound-code">404</div>
+      <h2>Voy! Sahifa topilmadi 😕</h2>
+      <p>Siz qidirayotgan sahifa mavjud emas yoki ko'chirilgan bo'lishi mumkin.</p>
+      <a href="#" class="btn btn-primary">🏠 Bosh sahifaga qaytish</a>
+    </div>
+  </div>
+</section>
+
+<footer style="text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 14px;">
+  💡 Bu dizayn faqat namuna — siz uni o'zingizning uslubingizda yaxshilashingiz mumkin!
+</footer>
+
+</body>
+</html>
